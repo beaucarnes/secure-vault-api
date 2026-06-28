@@ -10,6 +10,9 @@ const IV_LENGTH = 12; // 96 bits IV is standard for GCM
  * @returns {string} Encrypted string in the format "iv:encryptedText:authTag"
  */
 function encrypt(text, secretKey) {
+  if (typeof secretKey !== 'string') {
+    throw new TypeError('Secret key must be a string.');
+  }
   if (!secretKey || secretKey.length !== 32) {
     throw new Error('Key must be exactly 32 characters (256 bits).');
   }
@@ -28,6 +31,9 @@ function encrypt(text, secretKey) {
  * @returns {string} Decrypted plain text.
  */
 function decrypt(cipherText, secretKey) {
+  if (typeof secretKey !== 'string') {
+    throw new TypeError('Secret key must be a string.');
+  }
   if (!secretKey || secretKey.length !== 32) {
     throw new Error('Key must be exactly 32 characters (256 bits).');
   }
